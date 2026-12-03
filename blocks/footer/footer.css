@@ -79,7 +79,7 @@ footer .footer .footer-icons {
 }
 
 footer .footer .footer-icons li {
-  margin-left: 3px;
+  margin-inline-start: 3px;
 }
 
 footer .footer .footer-icons li:first-child {
@@ -122,13 +122,13 @@ footer .footer .footer-bottom .footer-links li {
 }
 
 footer .footer .footer-bottom .footer-links li + li {
-  padding-left: 22px;
+  padding-inline-start: 22px;
 }
 
 footer .footer .footer-bottom .footer-links li + li::before {
   content: '|';
   position: absolute;
-  left: 7px;
+  inset-inline-start: 7px;
   top: -1px;
 }
 
@@ -173,7 +173,7 @@ footer .footer .footer-bottom .footer-text {
 
   footer .footer .footer-column-2 .footer-text {
     margin-top: 20px;
-    text-align: right;
+    text-align: end;
   }
 
   footer .footer .footer-bottom {

@@ -1,3 +1,5 @@
+import { localizedPath, t } from '../../scripts/i18n.js';
+
 // Desktop layout starts at 1200px (source switches to the hamburger menu below that width).
 const DESKTOP = window.matchMedia('(width >= 1200px)');
 const OPEN_DELAY = 100; // hover-intent delay before a megamenu opens
@@ -6,13 +8,14 @@ const DRAWER_DURATION = 350; // mobile drawer open/close
 const ACCORDION_DURATION = 400; // mobile accordion expand/collapse
 
 /**
- * Fetches the nav fragment. Metadata-independent dual fetch:
- * /content/nav.plain.html (local preview) first, then /nav.plain.html (production).
+ * Fetches the nav fragment of the page's language (/nav, /fa/nav). Metadata-independent dual
+ * fetch: /content<path>.plain.html (local preview) first, then <path>.plain.html (production).
  * @returns {Promise<Document|null>} parsed fragment document
  */
 async function fetchNavFragment() {
-  let resp = await fetch('/content/nav.plain.html');
-  if (!resp.ok) resp = await fetch('/nav.plain.html');
+  const path = localizedPath('/nav');
+  let resp = await fetch(`/content${path}.plain.html`);
+  if (!resp.ok) resp = await fetch(`${path}.plain.html`);
   if (!resp.ok) return null;
   const html = await resp.text();
   const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -99,11 +102,11 @@ function buildBrand(section) {
   // AEM (md2jcr) drops an image that sits inside a link, so the brand can arrive as empty
   // home links: fall back to the logos kept in the code repo.
   if (!images.length) {
-    [['cnv-logo.png', 'City of North Vancouver logo'], ['cnv-logo-mobile.svg', 'City of North Vancouver']]
+    [['cnv-logo.png', t('City of North Vancouver logo')], ['cnv-logo-mobile.svg', t('City of North Vancouver')]]
       .forEach(([file, alt]) => images.push(el('img', '', { src: `${window.hlx?.codeBasePath || ''}/icons/${file}`, alt })));
   }
-  const home = el('a', 'nav-brand-link', { href: link ? link.getAttribute('href') : '/' });
-  home.setAttribute('aria-label', images[0]?.getAttribute('alt') || 'Home');
+  const home = el('a', 'nav-brand-link', { href: link ? link.getAttribute('href') : localizedPath('/') });
+  home.setAttribute('aria-label', images[0]?.getAttribute('alt') || t('Home'));
   images.forEach((img, i) => {
     const pic = img.closest('picture') || img;
     const cls = i === 0 ? 'nav-logo-desktop' : 'nav-logo-mobile';
@@ -120,7 +123,7 @@ function buildBrand(section) {
 function buildSearch(p) {
   const link = p.querySelector('a');
   const action = link ? link.getAttribute('href') : '/search';
-  const label = (link ? link.textContent : '').trim() || 'Search';
+  const label = (link ? link.textContent : '').trim() || t('Search');
   const icon = p.querySelector('picture') || p.querySelector('img')
     || el('img', '', { src: `${window.hlx?.codeBasePath || ''}/icons/search.jpg`, alt: '' });
   const form = el('form', 'nav-search', { role: 'search', action });
@@ -332,7 +335,7 @@ function toggleMobileMenu(nav, force) {
   nav.setAttribute('aria-expanded', expanded ? 'true' : 'false');
   const button = nav.querySelector('.nav-hamburger button');
   button.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-  button.setAttribute('aria-label', expanded ? 'Close navigation' : 'Open navigation');
+  button.setAttribute('aria-label', expanded ? t('Close navigation') : t('Open navigation'));
   if (!sections || DESKTOP.matches) return;
   if (expanded !== wasExpanded) slide(sections, expanded, DRAWER_DURATION);
 }
@@ -392,7 +395,7 @@ export default async function decorate(block) {
   const sections = [...fragment.body.children].filter((c) => c.tagName === 'DIV');
   const [brandSection, toolsSection, navSection] = sections;
 
-  const nav = el('nav', '', { id: 'nav', 'aria-label': 'Main navigation', 'aria-expanded': 'false' });
+  const nav = el('nav', '', { id: 'nav', 'aria-label': t('Main navigation'), 'aria-expanded': 'false' });
   const bar = el('div', 'nav-brand-bar');
   if (brandSection) bar.append(buildBrand(brandSection));
   const { tools, menuIcon } = toolsSection ? buildTools(toolsSection) : {};
@@ -400,7 +403,7 @@ export default async function decorate(block) {
 
   const hamburger = el('div', 'nav-hamburger');
   const button = el('button', '', {
-    type: 'button', 'aria-controls': 'nav', 'aria-expanded': 'false', 'aria-label': 'Open navigation',
+    type: 'button', 'aria-controls': 'nav', 'aria-expanded': 'false', 'aria-label': t('Open navigation'),
   });
   if (menuIcon) {
     const img = menuIcon.tagName === 'IMG' ? menuIcon : menuIcon.querySelector('img');
@@ -437,7 +440,7 @@ export default async function decorate(block) {
     closeAllMenus(nav);
     nav.setAttribute('aria-expanded', 'false');
     button.setAttribute('aria-expanded', 'false');
-    button.setAttribute('aria-label', 'Open navigation');
+    button.setAttribute('aria-label', t('Open navigation'));
     const sectionsEl = nav.querySelector('.nav-sections');
     if (sectionsEl) {
       sectionsEl.getAnimations().forEach((a) => a.cancel());

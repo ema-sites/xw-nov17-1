@@ -308,3 +308,22 @@ main .section.highlight {
   margin: 0;
   padding: 40px 0;
 }
+
+/*
+ * Farsi pages (html[lang='fa'], set from the /fa/ path): Vazirmatn everywhere, overriding the
+ * block-level Open Sans / Arial / Novecento fonts, which have no Persian glyphs, and no letter
+ * spacing, which breaks the joining of Persian letters. Layout direction comes from dir='rtl'
+ * and the blocks' logical properties.
+ */
+html[lang='fa'] {
+  --body-font-family: vazirmatn, tahoma, sans-serif;
+  --heading-font-family: vazirmatn, tahoma, sans-serif;
+}
+
+/* stylelint-disable declaration-no-important -- one locale-wide override instead of a rule per block */
+html[lang='fa'] body,
+html[lang='fa'] body * {
+  font-family: vazirmatn, tahoma, sans-serif !important;
+  letter-spacing: normal !important;
+}
+/* stylelint-enable declaration-no-important */

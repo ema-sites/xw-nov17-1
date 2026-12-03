@@ -52,7 +52,7 @@
 .news-feed p.news-feed-more {
   font-size: 10px;
   line-height: 12px;
-  text-align: right;
+  text-align: end;
 }
 
 main .news-feed .news-feed-more a:any-link {
@@ -74,7 +74,7 @@ main .news-feed .news-feed-more a:hover {
   display: inline-block;
   width: 6px;
   height: 10px;
-  margin-left: 9px;
+  margin-inline-start: 9px;
   vertical-align: -1px;
   background-color: currentcolor;
   mask: url('../../icons/fa-angle-right.svg') center / contain no-repeat;
@@ -85,4 +85,16 @@ main .news-feed .news-feed-more a:hover {
   .news-feed {
     width: 67.72%;
   }
+}
+
+/* right-to-left pages: the chevron points to the start side */
+html[dir='rtl'] .news-feed .news-feed-more a::after {
+  transform: scaleX(-1);
+}
+
+/* right-to-left pages: articles in another language keep their own direction (dir=auto) but line
+   up with the page */
+html[dir='rtl'] .news-feed h3,
+html[dir='rtl'] .news-feed .news-feed-description {
+  text-align: right;
 }

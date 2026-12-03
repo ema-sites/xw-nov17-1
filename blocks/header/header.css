@@ -79,11 +79,12 @@ header .nav-utility li {
 }
 
 header .nav-utility li + li {
-  padding-left: 0;
+  padding-inline-start: 0;
 }
 
 header .nav-utility li + li::before {
-  margin: 0 6px 0 2px;
+  margin-block: 0;
+  margin-inline: 2px 6px;
   content: '|';
 }
 
@@ -99,7 +100,7 @@ header .nav-utility a:hover {
 header .nav-hamburger {
   position: absolute;
   top: -4px;
-  right: 0;
+  inset-inline-end: 0;
 }
 
 header .nav-hamburger button {
@@ -137,7 +138,8 @@ header .nav-search-input {
   width: 100%;
   height: 50px;
   margin: 0;
-  padding: 13px 50px 13px 18px;
+  padding-block: 13px;
+  padding-inline: 18px 50px;
   border: 1px solid rgb(213 213 213);
   border-radius: 0;
   background: #fff;
@@ -163,7 +165,8 @@ header .nav-search-button {
   flex: 0 0 40px;
   width: 40px;
   height: 40px;
-  margin: 0 0 0 -50px;
+  margin: 0;
+  margin-inline-start: -50px;
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -200,7 +203,8 @@ header .nav-list .nav-trigger {
   align-items: center;
   justify-content: space-between;
   margin: 0 0 1px;
-  padding: 15px 30px 15px 20px;
+  padding-block: 15px;
+  padding-inline: 20px 30px;
   background-color: rgb(67 142 206);
   font-size: 14px;
   font-weight: 700;
@@ -220,7 +224,8 @@ header .nav-section.has-links > .nav-section-title::after {
   flex: 0 0 auto;
   width: 10px;
   height: 10px;
-  margin: -6px 0 0 10px;
+  margin: -6px 0 0;
+  margin-inline-start: 10px;
   border-bottom: 2px solid currentcolor;
   border-left: 2px solid currentcolor;
   transform: rotate(-45deg);
@@ -257,11 +262,11 @@ header .nav-section-link {
 }
 
 header .nav-section-title {
-  padding-left: 35px;
+  padding-inline-start: 35px;
 }
 
 header .nav-section-link {
-  padding-left: 45px;
+  padding-inline-start: 45px;
 }
 
 header .nav-megamenu-panel-inner,
@@ -322,7 +327,7 @@ header .nav-megamenu-col {
   }
 
   header .nav-utility li + li {
-    margin-left: 14px;
+    margin-inline-start: 14px;
   }
 
   header .nav-utility li + li::before {
@@ -347,7 +352,8 @@ header .nav-megamenu-col {
 
   header .nav-search-input {
     height: 37px;
-    padding: 11px 6px 8px 10px;
+    padding-block: 11px 8px;
+    padding-inline: 10px 6px;
     border-color: rgb(194 194 194);
     font-size: 14px;
     line-height: 14px;
@@ -358,7 +364,8 @@ header .nav-megamenu-col {
     flex: 0 0 33px;
     width: 33px;
     height: 36px;
-    margin: 0 0 0 -33px;
+    margin: 0;
+    margin-inline-start: -33px;
     padding: 9px 9px 4px;
     background: rgb(190 190 190);
     font-family: NovecentowideLightBold, Helvetica, Arial, sans-serif;
@@ -430,7 +437,8 @@ header .nav-megamenu-col {
   header .nav-drop > .nav-trigger::after {
     width: 6px;
     height: 6px;
-    margin: 0 0 3px 8px;
+    margin: 0 0 3px;
+    margin-inline-start: 8px;
     border: 0;
     border-top: 2px solid #fff;
     border-right: 2px solid #fff;
@@ -439,7 +447,8 @@ header .nav-megamenu-col {
   }
 
   header .nav-drop.mobile-open > .nav-trigger::after {
-    margin: 0 0 3px 8px;
+    margin: 0 0 3px;
+    margin-inline-start: 8px;
     transform: rotate(135deg);
   }
 
@@ -455,7 +464,7 @@ header .nav-megamenu-col {
   header .nav-megamenu {
     position: absolute;
     top: 64px;
-    left: 0;
+    inset-inline-start: 0;
     z-index: 100;
     display: none;
     align-items: stretch;
@@ -483,7 +492,7 @@ header .nav-megamenu-col {
     width: 250px;
     max-height: 600px;
     overflow-y: auto;
-    border-right: 3px solid rgb(0 70 127);
+    border-inline-end: 3px solid rgb(0 70 127);
     background-color: rgb(0 70 127);
     box-shadow: rgb(0 0 0 / 14%) 0 4px 10px -4px;
     scrollbar-width: thin;
@@ -504,7 +513,8 @@ header .nav-megamenu-col {
     justify-content: flex-start;
     width: 100%;
     margin: 0;
-    padding: 12px 35px 12px 20px;
+    padding-block: 12px;
+    padding-inline: 20px 35px;
     background-color: transparent;
     font-weight: 600;
     color: #fff;
@@ -525,7 +535,7 @@ header .nav-megamenu-col {
   header .nav-sidebar-item.mobile-open > .nav-sidebar-link::after {
     position: absolute;
     top: 50%;
-    right: 27px;
+    inset-inline-end: 27px;
     width: 8px;
     height: 8px;
     margin: -5px 0 0;
@@ -562,14 +572,15 @@ header .nav-megamenu-col {
 
   header .nav-megamenu-panel-inner {
     display: flex;
-    padding: 25px 0 15px 45px;
+    padding: 25px 0 15px;
+    padding-inline-start: 45px;
     background-color: rgb(199 214 227);
   }
 
   header .nav-megamenu-col {
     flex: 0 0 auto;
     width: 225px;
-    margin-right: 35px;
+    margin-inline-end: 35px;
   }
 
   header .nav-section {
@@ -599,7 +610,7 @@ header .nav-megamenu-col {
   }
 
   header nav .nav-section-links li {
-    border-left: 3px solid rgb(0 70 127 / 35%);
+    border-inline-start: 3px solid rgb(0 70 127 / 35%);
   }
 
   header .nav-section-link {
@@ -614,5 +625,13 @@ header .nav-megamenu-col {
   header .nav-section-link:hover {
     background-color: rgb(0 70 127);
     color: #fff;
+  }
+}
+
+/* right-to-left pages: sidebar chevrons point to the start side */
+@media (width >= 1200px) {
+  html[dir='rtl'] header .nav-sidebar-item.has-panel > .nav-sidebar-link::after,
+  html[dir='rtl'] header .nav-sidebar-item.mobile-open > .nav-sidebar-link::after {
+    transform: rotate(-135deg);
   }
 }

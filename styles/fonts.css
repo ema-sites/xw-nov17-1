@@ -25,3 +25,16 @@
   font-display: swap;
   src: url('../fonts/novecentowide-book.ttf') format('truetype');
 }
+
+/*
+ * Vazirmatn — Persian (Farsi) text on right-to-left pages (html[lang='fa']), variable weight
+ * 100-900. SIL Open Font License 1.1 (fonts/vazirmatn-OFL.txt),
+ * https://github.com/rastikerdar/vazirmatn
+ */
+@font-face {
+  font-family: Vazirmatn;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/vazirmatn.woff2') format('woff2');
+}

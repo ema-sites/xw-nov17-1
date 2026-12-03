@@ -110,7 +110,7 @@ main .cards-feature .cards-feature-card-more a:any-link::after {
   display: inline-block;
   width: 0.625em;
   height: 1em;
-  margin-left: 8px;
+  margin-inline-start: 8px;
   vertical-align: -0.125em;
   background-color: currentcolor;
   mask: url('../../icons/fa-angle-right.svg') no-repeat center / contain;
@@ -211,4 +211,9 @@ main .cards-feature .cards-feature-card-tile:hover a:any-link {
     margin-top: 8px;
     margin-bottom: 10px;
   }
+}
+
+/* right-to-left pages: the chevron points to the start side */
+html[dir='rtl'] main .cards-feature .cards-feature-card-more a:any-link::after {
+  transform: scaleX(-1);
 }

@@ -6,6 +6,7 @@
  * Block rows: [heading], [number of articles].
  */
 import fetchNewsArticles from '../../scripts/news-index.js';
+import { t } from '../../scripts/i18n.js';
 
 const DEFAULT_LIMIT = 4;
 
@@ -40,17 +41,21 @@ export default async function decorate(block) {
   articles.forEach((item) => {
     const li = document.createElement('li');
     const h3 = document.createElement('h3');
+    // article text can be in another language than the page (e.g. English on /fa/)
+    h3.dir = 'auto';
     h3.append(link(item.path, item.title));
     li.append(h3);
     if (item.description) {
       const p = document.createElement('p');
+      p.className = 'news-feed-description';
+      p.dir = 'auto';
       p.textContent = item.description;
       li.append(p);
     }
     const more = document.createElement('p');
     more.className = 'news-feed-more';
-    const a = link(item.path, 'Read More');
-    a.setAttribute('aria-label', `Read more: ${item.title}`);
+    const a = link(item.path, t('Read More'));
+    a.setAttribute('aria-label', `${t('Read more:')} ${item.title}`);
     more.append(a);
     li.append(more);
     list.append(li);

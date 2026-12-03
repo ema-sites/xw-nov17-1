@@ -202,7 +202,7 @@ main .columns:not(.news) a.button:active {
   display: block;
   font-size: 10px;
   line-height: 12px;
-  text-align: right;
+  text-align: end;
 }
 
 main .columns.news .columns-news-feed p > a:only-child:any-link {
@@ -224,7 +224,7 @@ main .columns.news .columns-news-feed p > a:only-child:hover {
   display: inline-block;
   width: 6px;
   height: 10px;
-  margin-left: 9px;
+  margin-inline-start: 9px;
   vertical-align: -1px;
   background-color: currentcolor;
   mask: url('../../icons/fa-angle-right.svg') center / contain no-repeat;
@@ -250,4 +250,9 @@ main .columns.news .columns-news-feed p > a:only-child:hover {
   .columns.news .columns-news-links-split li {
     break-inside: avoid;
   }
+}
+
+/* right-to-left pages: the chevron points to the start side */
+html[dir='rtl'] .columns.news .columns-news-feed p > a:only-child::after {
+  transform: scaleX(-1);
 }

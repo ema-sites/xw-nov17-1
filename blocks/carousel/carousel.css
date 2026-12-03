@@ -156,14 +156,15 @@ main > .section > .carousel-wrapper {
 .carousel .carousel-slide-indicators-nav {
   position: absolute;
   top: 9px;
-  right: 4px;
+  inset-inline-end: 4px;
   z-index: 3;
 }
 
 .carousel .carousel-slide-indicators {
   display: flex;
   gap: 3px;
-  padding: 4px 9px 4px 12px;
+  padding-block: 4px;
+  padding-inline: 12px 9px;
   border-radius: 10px;
   background-color: rgb(160 160 160 / 50%);
   line-height: 0;

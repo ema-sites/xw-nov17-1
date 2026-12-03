@@ -11,6 +11,7 @@ import {
   loadSections,
   loadCSS,
 } from './aem.js';
+import { getLocale } from './i18n.js';
 
 /**
  * Moves all the attributes from a given elmenet to another given element.
@@ -174,7 +175,9 @@ async function loadTemplate(main) {
  * @param {Element} doc The container element
  */
 async function loadEager(doc) {
-  document.documentElement.lang = 'en';
+  const { lang, dir } = getLocale();
+  document.documentElement.lang = lang;
+  document.documentElement.dir = dir;
   decorateTemplateAndTheme();
   if (getMetadata('breadcrumbs').toLowerCase() === 'true') {
     doc.body.dataset.breadcrumbs = true;

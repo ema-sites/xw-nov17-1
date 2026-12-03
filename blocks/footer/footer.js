@@ -1,11 +1,14 @@
+import { localizedPath, t } from '../../scripts/i18n.js';
+
 /**
- * Fetches the footer fragment. Metadata-independent dual fetch:
- * /content/footer.plain.html (local preview) first, then /footer.plain.html (production).
+ * Fetches the footer fragment of the page's language (/footer, /fa/footer). Metadata-independent
+ * dual fetch: /content<path>.plain.html (local preview) first, then <path>.plain.html (production).
  * @returns {Promise<Document|null>} parsed fragment document
  */
 async function fetchFooterFragment() {
-  let resp = await fetch('/content/footer.plain.html');
-  if (!resp.ok) resp = await fetch('/footer.plain.html');
+  const path = localizedPath('/footer');
+  let resp = await fetch(`/content${path}.plain.html`);
+  if (!resp.ok) resp = await fetch(`${path}.plain.html`);
   if (!resp.ok) return null;
   const html = await resp.text();
   const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -52,12 +55,12 @@ function asLogo(p) {
   if (!pic && !emptyHome) return false;
   const link = emptyHome || el('a');
   if (!emptyHome) {
-    link.href = '/';
+    link.href = localizedPath('/');
     p.append(link);
   }
   link.append(pic || Object.assign(document.createElement('img'), {
     src: `${window.hlx?.codeBasePath || ''}/icons/footer-cnv-logo.jpg`,
-    alt: 'City of North Vancouver',
+    alt: t('City of North Vancouver'),
   }));
   return true;
 }
